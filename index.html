@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Details Form</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#f2f2f2;
+  padding:20px;
+}
+
+.container{
+  max-width:520px;
+  margin:auto;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 0 15px rgba(0,0,0,0.25);
+  transition:0.4s;
+}
+
+h2{
+  text-align:center;
+}
+
+label{
+  font-weight:bold;
+}
+
+input, select, textarea{
+  width:100%;
+  padding:9px;
+  margin:7px 0 15px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:6px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#submitBtn{
+  background:#4CAF50;
+  color:white;
+}
+
+#msg{
+  margin-top:20px;
+  font-size:20px;
+  text-align:center;
+  font-weight:bold;
+  color:#d10000;
+  opacity:0;
+  transform:scale(0.9);
+  transition:0.4s;
+}
+
+#formal{
+  margin-top:10px;
+  text-align:center;
+  color:#333;
+  opacity:0;
+  transition:0.5s;
+}
+
+.emoji{
+  font-size:45px;
+  animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+  100%{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+  <h2>Fill Your Details</h2>
+
+  <form id="form">
+
+    <label>Name</label>
+    <input type="text" required>
+
+    <label>Age</label>
+    <input type="number" required>
+
+    <label>Gender</label>
+    <select required>
+      <option value="">Select</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+
+    <label>Email</label>
+    <input type="email">
+
+    <label>Phone</label>
+    <input type="text">
+
+    <label>City</label>
+    <input type="text">
+
+    <label>Hobby</label>
+    <input type="text">
+
+    <label>Any Comments</label>
+    <textarea rows="3"></textarea>
+
+    <button id="submitBtn" type="submit">Submit</button>
+  </form>
+
+  <div id="msg"></div>
+  <div id="formal"></div>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  // Popup
+  alert("Form submitted successfully! 😄");
+
+  // Hide Form
+  document.getElementById("form").style.display = "none";
+
+  // Funny Message
+  const msg = document.getElementById("msg");
+  msg.innerHTML = `<span class="emoji">🤣🤣</span><br>
+  Abb batti bana ke ise piche le le!`;
+  msg.style.opacity = "1";
+  msg.style.transform = "scale(1)";
+
+  // Formal Message
+  const f = document.getElementById("formal");
+  f.innerHTML = "Thank you for submitting your details. Your response has been recorded successfully.";
+  f.style.opacity = "1";
+
+  // Box glow thoda sa
+  document.getElementById("box").style.boxShadow = "0 0 25px rgba(0,150,0,0.4)";
+});
+</script>
+
+</body>
+</html>
